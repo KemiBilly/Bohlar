@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bohlar Phone Store – Latest Phones & Accessories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #102040;
+      --blue: #1a4fd6;
+      --blue-light: #2563ff;
+      --accent: #00c2ff;
+      --white: #ffffff;
+      --off-white: #f4f7fb;
+      --gray: #8a9ab5;
+      --gray-light: #e8edf5;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 24px rgba(10,22,40,0.10);
+      --shadow-hover: 0 12px 40px rgba(26,79,214,0.18);
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; font-weight: 700; line-height: 1.2; }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* ─── UTILITY ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      background: rgba(37,99,255,0.08);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 540px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-light), var(--accent));
+      color: var(--white);
+      box-shadow: 0 6px 24px rgba(37,99,255,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37,99,255,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue-light);
+      border: 2px solid var(--blue-light);
+    }
+    .btn-outline:hover {
+      background: var(--blue-light);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-sm {
+      padding: 9px 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10,22,40,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--white);
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue-light), var(--accent));
+      color: var(--white) !important;
+      padding: 8px 18px !important;
+      border-radius: 50px !important;
+    }
+    .nav-cta:hover { opacity: 0.9; background: rgba(255,255,255,0.08) !important; }
+
+    /* ─── HERO ─── */
+    #home {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0d2a5e 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 110px 0 90px;
+    }
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(37,99,255,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 60% at 10% 80%, rgba(0,194,255,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,194,255,0.12);
+      border: 1px solid rgba(0,194,255,0.25);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.6rem; animation: blink 1.4s infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em { font-style: normal; color: var(--accent); }
+    .hero-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      max-width: 460px;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 44px;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .stat-label { color: var(--gray); font-size: 0.82rem; }
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-img-main {
+      width: 340px;
+      height: 460px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-img-float {
+      position: absolute;
+      width: 180px;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .hero-img-float.left { left: -30px; bottom: 40px; z-index: 3; }
+    .hero-img-float.right { right: -20px; top: 40px; z-index: 3; }
+    .hero-img-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,255,0.3) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      z-index: 1;
+    }
+
+    /* ─── CATEGORIES STRIP ─── */
+    .categories {
+      background: var(--white);
+      padding: 32px 0;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .cat-list {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--off-white);
+      border: 1px solid var(--gray-light);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--navy-mid);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .cat-pill:hover {
+      background: var(--blue-light);
+      color: var(--white);
+      border-color: var(--blue-light);
+    }
+    .cat-icon { font-size: 1.1rem; }
+
+    /* ─── SHOP ─── */
+    #shop { padding: 90px 0; }
+    .shop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .category-section { margin-bottom: 60px; }
+    .cat-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .cat-heading h3 {
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+    .cat-line { flex: 1; height: 1px; background: var(--gray-light); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid var(--gray-light);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(37,99,255,0.2);
+    }
+    .card-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      background: var(--off-white);
+    }
+    .card-img img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .card-img img { transform: scale(1.05); }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--blue-light);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .card-badge.new { background: #00c2a0; }
+    .card-badge.hot { background: #f05a28; }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      color: var(--gray);
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      flex: 1;
+      line-height: 1.5;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-light);
+    }
+    .card-price-old {
+      font-size: 0.78rem;
+      color: var(--gray);
+      text-decoration: line-through;
+      margin-top: 1px;
+    }
+    .order-btn {
+      background: linear-gradient(135deg, var(--blue-light), var(--accent));
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: 9px 18px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .order-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(37,99,255,0.35);
+    }
+
+    /* ─── PRICES ─── */
+    #prices {
+      background: var(--white);
+      padding: 90px 0;
+    }
+    .prices-header { margin-bottom: 50px; }
+    .price-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+    thead tr {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+    }
+    thead th {
+      padding: 16px 20px;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-light); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(37,99,255,0.04); }
+    tbody tr:nth-child(even) { background: var(--off-white); }
+    tbody tr:nth-child(even):hover { background: rgba(37,99,255,0.06); }
+    td {
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+    td:first-child { font-weight: 500; }
+    .price-cell {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--blue-light);
+      font-size: 0.95rem;
+    }
+    .avail-yes {
+      display: inline-block;
+      background: rgba(0,194,160,0.12);
+      color: #00a085;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .avail-no {
+      display: inline-block;
+      background: rgba(240,90,40,0.1);
+      color: #f05a28;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ─── HOW TO ORDER ─── */
+    #how-to-order {
+      padding: 90px 0;
+      background: var(--off-white);
+    }
+    .steps-header { text-align: center; margin-bottom: 60px; }
+    .steps-header .section-sub { margin: 0 auto; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      position: relative;
+    }
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-light);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(37,99,255,0.2);
+    }
+    .step-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-light), var(--accent));
+      color: var(--white);
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 6px 20px rgba(37,99,255,0.3);
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 16px; }
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .step-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: linear-gradient(135deg, var(--navy) 0%, #0d2a5e 100%);
+      padding: 90px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,255,0.15) 0%, transparent 70%);
+      right: -100px; top: -100px;
+      pointer-events: none;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .about-content .section-title { color: var(--white); }
+    .about-content .section-sub { color: rgba(255,255,255,0.65); margin-bottom: 24px; }
+    .about-p { color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.8; margin-bottom: 16px; }
+    .about-features { display: flex; flex-direction: column; gap: 14px; margin-top: 30px; }
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    .feat-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(37,99,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 420px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 90px 0; background: var(--white); }
+    .contact-header { margin-bottom: 50px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      border: 1px solid var(--gray-light);
+      transition: all 0.25s;
+    }
+    .contact-item:hover { border-color: var(--blue-light); box-shadow: var(--shadow); }
+    .c-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-light), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      color: var(--white);
+    }
+    .c-label { font-size: 0.78rem; color: var(--gray); font-weight: 500; margin-bottom: 3px; }
+    .c-value { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+    .c-value a { color: var(--blue-light); }
+    .contact-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 100%;
+      min-height: 320px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      gap: 14px;
+    }
+    .map-pin { font-size: 3rem; }
+    .map-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--white); }
+    .map-addr { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; }
+    .map-btn {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 10px 22px;
+      background: linear-gradient(135deg, var(--blue-light), var(--accent));
+      color: var(--white);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo { font-size: 1.5rem; margin-bottom: 14px; }
+    .footer-desc { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+    .social-row { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--blue-light); color: var(--white); border-color: var(--blue-light); }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.87rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+    .footer-bottom a { color: var(--accent); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 36px; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-image-wrap { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image { height: 300px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .shop-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 500px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .hero-title { font-size: 1.9rem; }
+    }
+    @media (max-width: 380px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAV ══════════════════════════ -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="logo">Bohlar <span>Phone</span> Store</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#how-to-order">How To Order</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#shop" class="nav-cta">Shop Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">🔥 New Arrivals Just Dropped</div>
+        <h1 class="hero-title">Latest Phones &<br/><em>Accessories</em> at<br/>Affordable Prices</h1>
+        <p class="hero-desc">Discover the latest iPhones, Samsung devices, AirPods, and more. We bring you premium gadgets with genuine warranties and fast delivery across Nigeria.</p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn btn-primary">Shop Now</a>
+          <a href="#how-to-order" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">How To Order</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+          <div class="stat-item"><div class="stat-num">2K+</div><div class="stat-label">Happy Customers</div></div>
+          <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Genuine Items</div></div>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <div class="hero-img-glow"></div>
+        <div class="hero-img-main">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=80" alt="iPhone" />
+        </div>
+        <div class="hero-img-float left">
+          <img src="https://images.unsplash.com/photo-1610945264803-c22b62831b28?w=400&q=80" alt="Samsung" />
+        </div>
+        <div class="hero-img-float right">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Headphones" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CATEGORIES ══════════════════════════ -->
+<div class="categories">
+  <div class="container">
+    <div class="cat-list">
+      <div class="cat-pill"><span class="cat-icon">📱</span> iPhones</div>
+      <div class="cat-pill"><span class="cat-icon">📲</span> Samsung Phones</div>
+      <div class="cat-pill"><span class="cat-icon">🎧</span> AirPods</div>
+      <div class="cat-pill"><span class="cat-icon">🔊</span> Bluetooth Speakers</div>
+      <div class="cat-pill"><span class="cat-icon">🔋</span> Power Banks</div>
+      <div class="cat-pill"><span class="cat-icon">🛡️</span> Accessories</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ SHOP ══════════════════════════ -->
+<section id="shop">
+  <div class="container">
+    <div class="shop-header">
+      <div>
+        <span class="section-label">Our Products</span>
+        <h2 class="section-title">Shop By Category</h2>
+      </div>
+      <p class="section-sub" style="max-width:320px;">All products come with authentic warranty and are available for instant delivery.</p>
+    </div>
+
+    <!-- iPhones -->
+    <div class="category-section">
+      <div class="cat-heading">
+        <h3>📱 iPhones</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&q=80" alt="iPhone 15 Pro Max" />
+            <span class="card-badge hot">Hot</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">iPhone 15 Pro Max</div>
+            <div class="card-desc">6.7" Super Retina XDR, A17 Pro chip, 48MP camera, Titanium design, USB-C.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦1,350,000</div>
+                <div class="card-price-old">₦1,500,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=80" alt="iPhone 15" />
+            <span class="card-badge new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">iPhone 15</div>
+            <div class="card-desc">6.1" OLED display, A16 Bionic chip, 48MP main camera, Dynamic Island, USB-C.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦950,000</div>
+                <div class="card-price-old">₦1,050,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1603921326210-6edd2d60ca68?w=600&q=80" alt="iPhone 14 Pro" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">iPhone 14 Pro</div>
+            <div class="card-desc">6.1" ProMotion OLED, A16 Bionic, 48MP triple camera, Always-On Display.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦850,000</div>
+                <div class="card-price-old">₦950,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Samsung -->
+    <div class="category-section">
+      <div class="cat-heading">
+        <h3>📲 Samsung Phones</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1610945264803-c22b62831b28?w=600&q=80" alt="Samsung Galaxy S24 Ultra" />
+            <span class="card-badge hot">Hot</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Samsung Galaxy S24 Ultra</div>
+            <div class="card-desc">6.8" Dynamic AMOLED, Snapdragon 8 Gen 3, 200MP camera, built-in S Pen.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦1,200,000</div>
+                <div class="card-price-old">₦1,350,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=600&q=80" alt="Samsung Galaxy S24+" />
+            <span class="card-badge new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Samsung Galaxy S24+</div>
+            <div class="card-desc">6.7" QHD+ AMOLED, 50MP main camera, 4900mAh battery, Galaxy AI features.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦950,000</div>
+                <div class="card-price-old">₦1,050,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1544866092-1677b514e3b3?w=600&q=80" alt="Samsung Galaxy A55" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">Samsung Galaxy A55</div>
+            <div class="card-desc">6.6" Super AMOLED, Exynos 1480, 50MP OIS camera, 5000mAh battery.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦380,000</div>
+                <div class="card-price-old">₦420,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AirPods -->
+    <div class="category-section">
+      <div class="cat-heading">
+        <h3>🎧 AirPods</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1588156979435-379b9d6ad7df?w=600&q=80" alt="AirPods Pro 2nd Gen" />
+            <span class="card-badge hot">Best Seller</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">AirPods Pro (2nd Gen)</div>
+            <div class="card-desc">Active Noise Cancellation, Transparency mode, Personalized Spatial Audio, 30hr battery.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦210,000</div>
+                <div class="card-price-old">₦240,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600&q=80" alt="AirPods 3rd Gen" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">AirPods (3rd Gen)</div>
+            <div class="card-desc">Spatial Audio with head tracking, Adaptive EQ, water resistant, MagSafe charging case.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦145,000</div>
+                <div class="card-price-old">₦165,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bluetooth Speakers -->
+    <div class="category-section">
+      <div class="cat-heading">
+        <h3>🔊 Bluetooth Speakers</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80" alt="JBL Charge 5" />
+            <span class="card-badge new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">JBL Charge 5</div>
+            <div class="card-desc">Powerful JBL Pro Sound, IP67 waterproof, 20hrs playtime, built-in powerbank.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦95,000</div>
+                <div class="card-price-old">₦110,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600&q=80" alt="Bose SoundLink Flex" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">Bose SoundLink Flex</div>
+            <div class="card-desc">Positioniq technology, waterproof, 12hr battery, crisp voice calls, rugged build.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦120,000</div>
+                <div class="card-price-old">₦140,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Power Banks -->
+    <div class="category-section">
+      <div class="cat-heading">
+        <h3>🔋 Power Banks</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600&q=80" alt="Anker 26800 Power Bank" />
+            <span class="card-badge new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Anker 26800mAh</div>
+            <div class="card-desc">26800mAh capacity, 65W fast charging, 3 ports, charges laptop & phones simultaneously.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦55,000</div>
+                <div class="card-price-old">₦65,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=80" alt="Baseus 20000mAh" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">Baseus 20000mAh</div>
+            <div class="card-desc">20000mAh, 22.5W SuperCharge, LCD display, compatible with all devices.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦32,000</div>
+                <div class="card-price-old">₦38,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Accessories -->
+    <div class="category-section">
+      <div class="cat-heading">
+        <h3>🛡️ Phone Accessories</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600&q=80" alt="MagSafe Charger" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">Apple MagSafe Charger</div>
+            <div class="card-desc">15W fast wireless charging for iPhone 12 and newer, perfectly aligns with MagSafe cases.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦28,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=600&q=80" alt="Premium Phone Case" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">Premium Leather Case</div>
+            <div class="card-desc">Genuine leather, military-grade protection, compatible with iPhone 14/15 series.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦18,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&q=80" alt="USB-C Fast Charger" />
+          </div>
+          <div class="card-body">
+            <div class="card-name">65W GaN Charger</div>
+            <div class="card-desc">Compact GaN technology, charges laptop + phone simultaneously, universal compatibility.</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">₦22,000</div>
+                <div class="card-price-old">₦28,000</div>
+              </div>
+              <button class="order-btn">Order Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ PRICES ══════════════════════════ -->
+<section id="prices">
+  <div class="container">
+    <div class="prices-header">
+      <span class="section-label">Price List</span>
+      <h2 class="section-title">Our Product Prices</h2>
+      <p class="section-sub">Transparent, competitive pricing. All prices are in Nigerian Naira (₦). Contact us for bulk discounts.</p>
+    </div>
+    <div class="price-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Storage/Spec</th>
+            <th>Price (₦)</th>
+            <th>Availability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>iPhone 15 Pro Max</td><td>iPhone</td><td>256GB / 512GB / 1TB</td><td class="price-cell">₦1,350,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>iPhone 15 Pro</td><td>iPhone</td><td>128GB / 256GB</td><td class="price-cell">₦1,100,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>iPhone 15</td><td>iPhone</td><td>128GB / 256GB</td><td class="price-cell">₦950,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>iPhone 14 Pro</td><td>iPhone</td><td>128GB / 256GB</td><td class="price-cell">₦850,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>iPhone 13</td><td>iPhone</td><td>128GB / 256GB</td><td class="price-cell">₦620,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Samsung Galaxy S24 Ultra</td><td>Samsung</td><td>256GB / 512GB</td><td class="price-cell">₦1,200,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Samsung Galaxy S24+</td><td>Samsung</td><td>256GB</td><td class="price-cell">₦950,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Samsung Galaxy S24</td><td>Samsung</td><td>128GB / 256GB</td><td class="price-cell">₦750,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Samsung Galaxy A55</td><td>Samsung</td><td>256GB</td><td class="price-cell">₦380,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Samsung Galaxy A35</td><td>Samsung</td><td>128GB</td><td class="price-cell">₦280,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>AirPods Pro (2nd Gen)</td><td>AirPods</td><td>ANC + Transparency</td><td class="price-cell">₦210,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>AirPods (3rd Gen)</td><td>AirPods</td><td>Spatial Audio</td><td class="price-cell">₦145,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>AirPods Max</td><td>AirPods</td><td>Over-Ear ANC</td><td class="price-cell">₦420,000</td><td><span class="avail-no">Limited</span></td></tr>
+          <tr><td>JBL Charge 5</td><td>Speaker</td><td>IP67 / 20hr battery</td><td class="price-cell">₦95,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Bose SoundLink Flex</td><td>Speaker</td><td>Waterproof / 12hr</td><td class="price-cell">₦120,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Anker 26800mAh</td><td>Power Bank</td><td>65W Fast Charge</td><td class="price-cell">₦55,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Baseus 20000mAh</td><td>Power Bank</td><td>22.5W SuperCharge</td><td class="price-cell">₦32,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Apple MagSafe Charger</td><td>Accessory</td><td>15W Wireless</td><td class="price-cell">₦28,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>Premium Leather Case</td><td>Accessory</td><td>iPhone 14/15 Series</td><td class="price-cell">₦18,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+          <tr><td>65W GaN Charger</td><td>Accessory</td><td>Universal USB-C</td><td class="price-cell">₦22,000</td><td><span class="avail-yes">In Stock</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ HOW TO ORDER ══════════════════════════ -->
+<section id="how-to-order">
+  <div class="container">
+    <div class="steps-header">
+      <span class="section-label">Simple Process</span>
+      <h2 class="section-title">How To Order</h2>
+      <p class="section-sub">Getting your favourite gadget from Bohlar Phone Store is quick and easy. Follow these 4 simple steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🛍️</div>
+        <div class="step-title">Choose Your Product</div>
+        <div class="step-desc">Browse our shop or price list and pick the phone, accessory, or gadget you want to purchase.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">💬</div>
+        <div class="step-title">Contact Us</div>
+        <div class="step-desc">Reach out via WhatsApp, phone call, or email with your selected product and delivery address.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Make Payment</div>
+        <div class="step-desc">Pay securely via bank transfer or mobile money. We provide account details upon order confirmation.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">🚚</div>
+        <div class="step-title">Delivery Confirmation</div>
+        <div class="step-desc">Your item is packaged and dispatched. Receive tracking updates until your order arrives at your door.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ ABOUT ══════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content">
+        <span class="section-label" style="background:rgba(0,194,255,0.12);color:var(--accent);">Who We Are</span>
+        <h2 class="section-title">Your Trusted Gadget Partner in Nigeria</h2>
+        <p class="about-p">Bohlar Phone Store is a premier retailer of phones and electronic gadgets, dedicated to bringing Nigerians access to the latest technology at honest, affordable prices. Founded with a passion for tech and customer satisfaction, we have served over 2,000 happy customers nationwide.</p>
+        <p class="about-p">We stock only 100% genuine, brand-new devices sourced directly from authorised distributors, ensuring every product you buy comes with a valid warranty and full manufacturer support.</p>
+        <div class="about-features">
+          <div class="feat-item"><div class="feat-icon">✅</div>100% Authentic Products — No fake, no refurbished</div>
+          <div class="feat-item"><div class="feat-icon">🚀</div>Fast Nationwide Delivery — Lagos, Abuja, PH & more</div>
+          <div class="feat-item"><div class="feat-icon">🛡️</div>Manufacturer Warranty on all devices</div>
+          <div class="feat-item"><div class="feat-icon">💬</div>Dedicated After-Sale Support via WhatsApp</div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=700&q=80" alt="About Bohlar Phone Store" style="height:100%;object-fit:cover;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CONTACT ══════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-header">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Ready to place an order or have a question? We're always available to help you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone Number</div>
+            <div class="c-value"><a href="tel:07033383391">07033383391</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📧</div>
+          <div>
+            <div class="c-label">Email Address</div>
+            <div class="c-value"><a href="/cdn-cgi/l/email-protection#94fdfaf2fbd4f6fbfcf8f5e6e4fcfbfaf1e7baf7fbf9"><span class="__cf_email__" data-cfemail="365f5850597654595e5a5744465e595853451855595b">[email&#160;protected]</span></a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">💬</div>
+          <div>
+            <div class="c-label">WhatsApp</div>
+            <div class="c-value"><a href="https://wa.me/2347033383391" target="_blank">07033383391</a> — Chat with us now!</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Business Location</div>
+            <div class="c-value">Shop No. 2 Madina Plaza, Farm Center GSM Market, Kano State, Nigeria</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">🕙</div>
+          <div>
+            <div class="c-label">Business Hours</div>
+            <div class="c-value">Mon – Sat: 11:00 AM – 6:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map">
+        <div class="map-pin">📍</div>
+        <div class="map-title">Bohlar Phone Store</div>
+        <div class="map-addr">Shop No. 2 Madina Plaza<br/>Farm Center GSM Market<br/>Kano State, Nigeria</div>
+        <a href="https://maps.google.com" target="_blank" class="map-btn">Get Directions →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Bohlar <span>Phone</span> Store</div>
+        <p class="footer-desc">Your trusted partner for the latest phones, accessories, and gadgets. 100% genuine products, fast delivery, and excellent customer support.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+          <a href="#" class="social-btn" title="WhatsApp">💬</a>
+          <a href="#" class="social-btn" title="TikTok">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#how-to-order">How To Order</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="footer-links">
+          <li><a href="#shop">iPhones</a></li>
+          <li><a href="#shop">Samsung Phones</a></li>
+          <li><a href="#shop">AirPods</a></li>
+          <li><a href="#shop">Bluetooth Speakers</a></li>
+          <li><a href="#shop">Power Banks</a></li>
+          <li><a href="#shop">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-links">
+          <li><a href="tel:07033383391">📞 07033383391</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#7811161e17381a171014190a081017161d0b561b1715">📧 <span class="__cf_email__" data-cfemail="f990979f96b99b969195988b899196979c8ad79a9694">[email&#160;protected]</span></a></li>
+          <li><a href="#">📍 Farm Center GSM Market, Kano</a></li>
+          <li><a href="#">🕙 Mon–Sat: 9am – 7p
